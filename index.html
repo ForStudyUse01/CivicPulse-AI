@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CivicPulse AI | Exploring smarter, more connected cities</title>
+    <meta name="description" content="CivicPulse AI is a hackathon project exploring how AI can help cities become smarter, safer, more sustainable and more accessible." />
+    <meta name="theme-color" content="#fbf7ee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CivicPulse AI" />
+    <meta property="og:description" content="Cities don't just grow. They evolve." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" />
+    <script>
+      document.documentElement.classList.add('js')
+      // the prerendered HTML is the home page: keep it hidden while another page loads
+      if (location.hash.startsWith('#/')) document.documentElement.dataset.route = ''
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
+    </script>
+    <style>
+      html { background: #fbf7ee }
+      html[data-theme='dark'] { background: #050914 }
+      html[data-route] #root > * { visibility: hidden }
+      .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; gap: 14px; justify-items: center; background: #fbf7ee; color: #2a1b12; font: 600 13px/1 system-ui, sans-serif; pointer-events: none; animation: loader-out .7s cubic-bezier(.77,0,.175,1) .85s forwards }
+      .loader path { fill: none; stroke: #2447d6; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: loader-draw .8s cubic-bezier(.77,0,.175,1) forwards }
+      @keyframes loader-draw { to { stroke-dashoffset: 0 } }
+      @keyframes loader-out { to { clip-path: inset(0 0 100% 0); visibility: hidden } }
+      .loader { clip-path: inset(0 0 0 0) }
+      [data-theme='dark'] .loader { background: #050914; color: #eef2f8 }
+      [data-theme='dark'] .loader path { stroke: #3ee7e0 }
+      @media (prefers-reduced-motion: reduce) { .loader { display: none } }
+    </style>
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true">
+      <svg width="160" height="40" viewBox="0 0 160 40"><path pathLength="1" d="M0 26H52L60 8L72 36L82 18L88 26H104V14H116V26H124V6H136V26H160" /></svg>
+      CivicPulse AI
+    </div>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
