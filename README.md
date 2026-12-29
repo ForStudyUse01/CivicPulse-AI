@@ -1,12 +1,139 @@
-# CivicPulse AI
+<a href="https://forstudyuse01.github.io/CivicPulse-AI/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+    <img alt="CivicPulse AI, a city that hears its residents. A 3D city with signals from water, roads, power and safety." src="docs/readme/banner-light.svg" width="100%">
+  </picture>
+</a>
 
-A hackathon project exploring how a city could take in problem reports, judge how urgent they are and show what happens to them.
+<p align="center">
+  <a href="https://github.com/ForStudyUse01/CivicPulse-AI/actions/workflows/deploy.yml"><img alt="Deploy status" src="https://github.com/ForStudyUse01/CivicPulse-AI/actions/workflows/deploy.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2447d6"></a>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-2b1a12">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-2b1a12">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-2b1a12">
+  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-2b1a12">
+</p>
 
-**[Open the live site](https://forstudyuse01.github.io/CivicPulse-AI/)** · **[Watch the walkthrough (77 s)](https://forstudyuse01.github.io/CivicPulse-AI/demo.mp4)** · **[MIT license](LICENSE)**
+<p align="center">
+  <b><a href="https://forstudyuse01.github.io/CivicPulse-AI/">Open the live site</a></b> &nbsp;·&nbsp;
+  <a href="https://forstudyuse01.github.io/CivicPulse-AI/demo.mp4">Watch the walkthrough (77 s)</a> &nbsp;·&nbsp;
+  <a href="#guide-try-the-demo">Follow the guide</a> &nbsp;·&nbsp;
+  <a href="#run-it-on-your-computer">Run it yourself</a>
+</p>
+
+CivicPulse AI is a hackathon project about how a city could take in problem reports, judge how urgent they are and show what happens to them.
+
+It is a static website with a working front-end demo. There is no backend and no AI model. Your reports are saved in your own browser, and keyword rules classify them and show which words they matched.
 
 [![Short clip of the landing page, with a 3D city behind the headline. Select it to open the live site.](docs/walkthrough.gif)](https://forstudyuse01.github.io/CivicPulse-AI/)
 
-This repository is a static website with a working front-end demo. It has no backend and no AI model. Reports are saved in your own browser, and the classification comes from keyword rules that show which words they matched.
+## Contents
+
+- [How a report moves](#how-a-report-moves)
+- [Guide: try the demo](#guide-try-the-demo)
+- [How reports are judged](#how-reports-are-judged)
+- [Screenshots](#screenshots)
+- [Explore in 3D](#explore-in-3d)
+- [Under the hood](#under-the-hood)
+- [Run it on your computer](#run-it-on-your-computer)
+- [Make it yours](#make-it-yours)
+- [Troubleshooting](#troubleshooting)
+
+## How a report moves
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/steps-dark.svg">
+  <img alt="Four steps: sense, a resident reports; understand, keyword rules read it; prioritise, a score ranks it; act, its status is updated." src="docs/readme/steps-light.svg" width="100%">
+</picture>
+
+A person stays in charge of the ranking. A reviewer can overrule the urgency the rules chose, and has to say why.
+
+## Guide: try the demo
+
+Open the [live site](https://forstudyuse01.github.io/CivicPulse-AI/) and follow these seven steps. Nothing you type is sent to a city or a server.
+
+### 1. Report a problem
+
+Open [Report](https://forstudyuse01.github.io/CivicPulse-AI/#/report) and fill in the form. The ticket on the right updates as you type.
+
+| Field | What it needs | Example |
+|---|---|---|
+| Title | At least 6 characters | Burst water pipe outside the clinic |
+| What is happening | At least 20 characters | Water is flooding the road by the clinic entrance. |
+| Category | The closest one | Water supply |
+| Location | A pin on the map, or "Put pin at map centre" | |
+| Street or landmark | At least 3 characters | Clinic Road gate |
+| Photo | Optional | |
+
+Select **Submit report**.
+
+![The report form filled in, with a map pin and the draft ticket beside it](docs/readme/step-1.jpg)
+
+### 2. Read why it was marked
+
+You get a ticket number and the reasoning. The example above comes out **critical**: "flood" and "burst" make it high, and the clinic raises it one step.
+
+![Classification showing water supply, critical urgency and the matched words](docs/readme/step-2.jpg)
+
+### 3. Check the dashboard
+
+Open [Dashboard](https://forstudyuse01.github.io/CivicPulse-AI/#/dashboard). Select a count at the top, such as **High priority**, or a category bar to narrow what you see.
+
+![Dashboard charts for status, category and urgency](docs/readme/step-3.jpg)
+
+### 4. Find it on the map
+
+Open [Map](https://forstudyuse01.github.io/CivicPulse-AI/#/map). Pick a report from the list to see it in place. Urgency is shown by shape and size as well as colour.
+
+![Street map with report markers and a list beside it](docs/readme/step-4.jpg)
+
+### 5. Open the review queue
+
+Open [Admin](https://forstudyuse01.github.io/CivicPulse-AI/#/admin). Reports are ordered by priority score, highest first. Select one to review it and update its status.
+
+![Review queue ordered by priority score](docs/readme/step-5.jpg)
+
+### 6. Overrule an urgency
+
+If the rules got one wrong, choose another urgency, give a reason and select **Overrule urgency**. The queue reorders.
+
+![Review panel with a new urgency and a typed reason](docs/readme/step-6.jpg)
+
+### 7. See the record
+
+Open the report. It says that a person set the urgency, what the rules had said and the reason given.
+
+![Issue page noting that a person set the urgency, with the reason](docs/readme/step-7.jpg)
+
+To start over, select **Reset demo data** on the admin page, then select it again to confirm.
+
+## How reports are judged
+
+### Urgency
+
+The rules look for these words, including endings such as -s, -ed and -ing. The strongest match wins.
+
+| Urgency | Words |
+|---|---|
+| Critical | live wire, exposed wire, sparking, fire, collapse, gas leak, electrocution, open manhole, injured, sinkhole |
+| High | flood, accident, burst, danger, sewage, contaminated, no water, outage, fallen |
+| Medium | leak, pothole, overflow, broken, blocked, dark, not working, dumping, smell |
+| Low | none of the above |
+
+A mention of a school, hospital, clinic, care home, anganwadi, playground or old age home raises the urgency one step.
+
+### Priority score
+
+The queue is sorted by this number.
+
+| Part | Points |
+|---|---|
+| Urgency | low 40, medium 60, high 80, critical 100 |
+| Residents reporting | 5 × log2(1 + residents) |
+| Days waiting | 1 a day, up to 30 |
+| Near a sensitive place | 25 |
+
+The burst pipe from the guide scores 100 + 5 + 0 + 25 = **130**. The logarithm is deliberate: 200 complaints should not count 100 times more than 2, or the loudest areas always win. The weights are in [`src/lib/priority.ts`](src/lib/priority.ts).
 
 ## Screenshots
 
@@ -25,9 +152,11 @@ This repository is a static website with a working front-end demo. It has no bac
 
 </details>
 
-## The city in 3D
+## Explore in 3D
 
-This is a small version of the city on the landing page, built from the same layout code with taller buildings. Drag to rotate it, scroll to zoom and right-drag to move.
+### The city
+
+A small version of the city on the landing page, built from the same layout code with taller buildings. Drag to rotate, scroll to zoom and right-drag to move.
 
 ```stl
 solid civicpulse
@@ -9022,7 +9151,7 @@ endfacet
 endsolid civicpulse
 ```
 
-## Demo reports on a map
+### The demo reports
 
 Select a marker to read the report. All of these records are made up.
 
@@ -9030,32 +9159,12 @@ Select a marker to read the report. All of these records are made up.
 {"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5886,12.9756]},"properties":{"id":"CP-1001","title":"Open manhole on a walking route","urgency":"critical","status":"pending","note":"Made-up demo record","marker-color":"#8a0f1f"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5986,12.9636]},"properties":{"id":"CP-1002","title":"Streetlights out along a lane","urgency":"medium","status":"review","note":"Made-up demo record","marker-color":"#bd6c2c"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.6036,12.9826]},"properties":{"id":"CP-1003","title":"Water pipe burst","urgency":"high","status":"progress","note":"Made-up demo record","marker-color":"#d9480f"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5826,12.9686]},"properties":{"id":"CP-1004","title":"Garbage pile not collected","urgency":"medium","status":"pending","note":"Made-up demo record","marker-color":"#bd6c2c"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.6106,12.9786]},"properties":{"id":"CP-1005","title":"Deep pothole at a junction","urgency":"medium","status":"progress","note":"Made-up demo record","marker-color":"#bd6c2c"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5916,12.9596]},"properties":{"id":"CP-1006","title":"Exposed wire on a pole","urgency":"critical","status":"review","note":"Made-up demo record","marker-color":"#8a0f1f"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5836,12.9866]},"properties":{"id":"CP-1007","title":"Waterlogging after rain","urgency":"high","status":"pending","note":"Made-up demo record","marker-color":"#d9480f"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5856,12.9736]},"properties":{"id":"CP-1008","title":"Broken footpath slabs","urgency":"high","status":"resolved","note":"Made-up demo record","marker-color":"#d9480f"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.6066,12.9556]},"properties":{"id":"CP-1009","title":"Power outage every evening","urgency":"high","status":"progress","note":"Made-up demo record","marker-color":"#d9480f"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.6006,12.9806]},"properties":{"id":"CP-1010","title":"Overflowing public bin","urgency":"medium","status":"resolved","note":"Made-up demo record","marker-color":"#bd6c2c"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.6136,12.9656]},"properties":{"id":"CP-1011","title":"Low water pressure","urgency":"low","status":"pending","note":"Made-up demo record","marker-color":"#8d5a34"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5976,12.9896]},"properties":{"id":"CP-1012","title":"Stray cattle on the main road","urgency":"high","status":"review","note":"Made-up demo record","marker-color":"#d9480f"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.6016,12.9626]},"properties":{"id":"CP-1013","title":"Damaged bus shelter","urgency":"low","status":"pending","note":"Made-up demo record","marker-color":"#8d5a34"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5796,12.9706]},"properties":{"id":"CP-1014","title":"Blocked storm drain","urgency":"medium","status":"resolved","note":"Made-up demo record","marker-color":"#bd6c2c"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.6076,12.9776]},"properties":{"id":"CP-1015","title":"Faded crossing near school","urgency":"medium","status":"progress","note":"Made-up demo record","marker-color":"#bd6c2c"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5766,12.9846]},"properties":{"id":"CP-1016","title":"Lamp flickering all night","urgency":"low","status":"resolved","note":"Made-up demo record","marker-color":"#8d5a34"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5876,12.9576]},"properties":{"id":"CP-1017","title":"Construction rubble on pavement","urgency":"low","status":"pending","note":"Made-up demo record","marker-color":"#8d5a34"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[77.5866,12.9856]},"properties":{"id":"CP-1018","title":"Leaking valve chamber","urgency":"medium","status":"pending","note":"Made-up demo record","marker-color":"#bd6c2c"}}]}
 ```
 
-## How a report moves
+## Under the hood
 
-```mermaid
-flowchart LR
-  A[Sense<br/>a resident reports] --> B[Understand<br/>keyword rules read it]
-  B --> C[Prioritise<br/>a score ranks it]
-  C --> D[Act<br/>status is updated]
-  P([A person]) -. can overrule the urgency .-> C
-```
-
-## Run it
-
-You need Node 24.
-
-```bash
-npm install
-npm run dev
-```
-
-```bash
-npm test          # routing, form validation, classifier and priority score
-npm run build     # type check and build into dist/
-npm run preview   # serve the build at http://localhost:4173/CivicPulse-AI/
-```
-
-## Pages
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/layers-dark.svg">
+  <img alt="Layers: interface in React, TypeScript, Tailwind CSS and WebGL2; keyword rules and priority score in the browser; browser local storage; Vite, GitHub Actions and GitHub Pages. Planned: AI service, shared database and staff sign-in." src="docs/readme/layers-light.svg" width="100%">
+</picture>
 
 | Address | What it does |
 |---|---|
@@ -9069,21 +9178,37 @@ npm run preview   # serve the build at http://localhost:4173/CivicPulse-AI/
 
 Addresses sit after the `#`, so refreshing a page on GitHub Pages works.
 
-## Demo data
+## Run it on your computer
 
-The 18 starting reports are made up. They sit on a real map of central Bengaluru, and none of those events happened. To move the demo to your own city, change `MAP_CENTER` in `src/data/seed.ts`.
+You need [Node 24](https://nodejs.org/) and Git.
 
-The admin page has no sign-in. Anyone can open it and change the data in their own browser. Do not treat it as secure.
+```bash
+git clone https://github.com/ForStudyUse01/CivicPulse-AI.git
+cd CivicPulse-AI
+npm install
+npm run dev
+```
 
-## Edit the content
+Then open http://localhost:5173/CivicPulse-AI/.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm test` | Test routing, form validation, the classifier, the priority score and the urgency override |
+| `npm run build` | Type check and build into `dist/` |
+| `npm run preview` | Serve the build at http://localhost:4173/CivicPulse-AI/ |
+
+## Make it yours
+
+### Change the content
 
 - Landing and About text, links and feature status: `src/content.ts`. Entries marked `draft: true`, and the challenges on the About page, need your team's own words.
 - Live, GitHub and video links: `links` in `src/content.ts`. An empty link shows as "Link to be added".
-- Walkthrough video: replace `public/demo.mp4` and `public/demo-poster.jpg`; its text is under `demo` in `src/content.ts`.
+- Walkthrough video: replace `public/demo.mp4` and `public/demo-poster.jpg`. Its text is under `demo` in `src/content.ts`.
 - Gallery screenshots: put `.webp` files in `public/screens/` and set `screenshot` in `src/content.ts`.
-- How reports are ranked: `priorityScore()` in `src/lib/priority.ts`.
+- Your own city: change `MAP_CENTER` in `src/data/seed.ts`. The 18 starting reports are made up. They sit on a real map of central Bengaluru, and none of those events happened.
 
-## Connect a real backend
+### Connect a real backend
 
 | Part | File | What to change |
 |---|---|---|
@@ -9094,9 +9219,23 @@ The admin page has no sign-in. Anyone can open it and change the data in their o
 
 Keep API keys on the server. Anything in this website's code is public.
 
-## Deploy to GitHub Pages
+The admin page has no sign-in. Anyone can open it and change the data in their own browser. Do not treat it as secure.
 
-The workflow in `.github/workflows/deploy.yml` tests, builds and publishes each push to `main`. In a fork, open Settings, then Pages, and set Source to **GitHub Actions**. A different repository name needs a matching `base` in `vite.config.ts` and the matching links in `src/content.ts`.
+### Deploy your own copy
+
+1. Fork the repository.
+2. In your fork, open **Settings**, then **Pages**, and set **Source** to **GitHub Actions**.
+3. If you renamed the repository, change `base` in `vite.config.ts` and the matching links in `src/content.ts`.
+4. Push to `main`. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) tests, builds and publishes it.
+
+## Troubleshooting
+
+| What you see | Why | What to do |
+|---|---|---|
+| The city on the landing page is flat | The browser has no WebGL2, so a drawn skyline shows instead | Try another browser or turn on hardware acceleration |
+| The map has no streets | Map tiles come from OpenStreetMap | Check your internet connection |
+| Your reports are gone | They are saved in one browser only | Use the same browser, outside a private window |
+| A fork shows a blank page | `base` does not match the repository name | Change it in `vite.config.ts` |
 
 ## License
 
