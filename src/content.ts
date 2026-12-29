@@ -130,7 +130,7 @@ export const demo = {
   title: 'Watch it work.',
   intro: 'A walk through the demo, from a resident’s report to the review queue.',
   poster: '/CivicPulse-AI/demo-poster.jpg',
-  text: 'The video has no sound. It shows the landing page, a new report with a map pin, the keyword rules reading it, the dashboard, the map, and a reviewer overruling an urgency level. All records are made up.',
+  text: 'A synthetic voice narrates the video, with captions under the picture. It shows the landing page, a new report with a map pin, the keyword rules reading it, the dashboard, the map, and a reviewer overruling an urgency level. All records are made up.',
 }
 
 export const journey = {

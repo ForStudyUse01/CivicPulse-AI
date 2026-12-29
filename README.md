@@ -2,7 +2,7 @@
 
 A hackathon project exploring how a city could take in problem reports, judge how urgent they are and show what happens to them.
 
-**[Open the live site](https://forstudyuse01.github.io/CivicPulse-AI/)** · **[Watch the walkthrough (76 s)](https://forstudyuse01.github.io/CivicPulse-AI/demo.mp4)** · **[MIT license](LICENSE)**
+**[Open the live site](https://forstudyuse01.github.io/CivicPulse-AI/)** · **[Watch the walkthrough (77 s)](https://forstudyuse01.github.io/CivicPulse-AI/demo.mp4)** · **[MIT license](LICENSE)**
 
 [![Short clip of the landing page, with a 3D city behind the headline. Select it to open the live site.](docs/walkthrough.gif)](https://forstudyuse01.github.io/CivicPulse-AI/)
 
